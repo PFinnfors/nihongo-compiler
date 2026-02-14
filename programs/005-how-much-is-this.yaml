@@ -1,0 +1,26 @@
+id: "005-how-much-is-this"
+title: "How Much Is This?"
+level: 5
+objective: "Ask how much something costs"
+new_concepts:
+  - name: "いくら (ikura)"
+    role: "Question word — 'how much' (used for asking prices)"
+vocabulary:
+  - japanese: "いくら"
+    romaji: "ikura"
+    meaning: "how much"
+reference:
+  japanese: "これは いくらですか。"
+  romaji: "kore wa ikura desu ka."
+  english: "How much is this?"
+required_constructs:
+  - "は (topic marker)"
+  - "です (copula)"
+  - "か (question particle)"
+hints:
+  - "This exercise combines concepts you already know: は, です, and か"
+  - "いくら replaces the description in the basic [Topic] は [Description] です pattern"
+  - "Just like in level 1, これ is the topic — 'As for this...'"
+  - "か at the end makes it a question, just like in level 3"
+  - "Pattern: これは いくらですか — 'As for this, how much is it?'"
+  - "This is one of the most useful phrases for shopping in Japan"

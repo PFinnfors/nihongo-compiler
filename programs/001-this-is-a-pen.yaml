@@ -1,0 +1,28 @@
+id: "001-this-is-a-pen"
+title: "This Is a Pen"
+level: 1
+objective: "Express that this object is a pen"
+new_concepts:
+  - name: "は (wa)"
+    role: "Topic marker — marks what you're talking about"
+  - name: "です (desu)"
+    role: "Polite copula — 'is/am/are'"
+vocabulary:
+  - japanese: "これ"
+    romaji: "kore"
+    meaning: "this"
+  - japanese: "ペン"
+    romaji: "pen"
+    meaning: "pen"
+reference:
+  japanese: "これは ペンです。"
+  romaji: "kore wa pen desu."
+  english: "This is a pen."
+required_constructs:
+  - "は (topic marker)"
+  - "です (copula)"
+hints:
+  - "The topic (what you're talking about) comes first, marked with は"
+  - "The sentence ends with です to make it polite"
+  - "Japanese word order: [Topic] は [Description] です — 'As for [topic], it is [description]'"
+  - "は is written with the hiragana 'ha' but pronounced 'wa' when used as a particle"

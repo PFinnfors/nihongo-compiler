@@ -1,0 +1,35 @@
+id: "007-i-dont-understand"
+title: "I Don't Understand"
+level: 7
+objective: "Politely say you don't understand"
+new_concepts:
+  - name: "わかりません (wakarimasen)"
+    role: "Negative polite verb — 'don't understand'; the negative form of わかります (wakarimasu)"
+  - name: "すみません (sumimasen)"
+    role: "Set phrase — 'excuse me / I'm sorry'; used to politely get attention or apologize"
+  - name: "ます→ません (masu → masen)"
+    role: "Negative conjugation pattern — change ます to ません to negate a polite verb"
+vocabulary:
+  - japanese: "わかります"
+    romaji: "wakarimasu"
+    meaning: "understand"
+  - japanese: "わかりません"
+    romaji: "wakarimasen"
+    meaning: "don't understand"
+  - japanese: "すみません"
+    romaji: "sumimasen"
+    meaning: "excuse me / I'm sorry"
+reference:
+  japanese: "すみません、わかりません。"
+  romaji: "sumimasen, wakarimasen."
+  english: "Excuse me, I don't understand."
+required_constructs:
+  - "すみません (polite interjection)"
+  - "わかりません (negative polite verb)"
+hints:
+  - "すみません is used to politely get someone's attention or express mild apology — it softens what follows"
+  - "The key pattern here is ます→ません: to make any polite verb negative, replace ます with ません"
+  - "わかります (understand) → わかりません (don't understand)"
+  - "This ます/ません pattern works with all polite verbs: あります→ありません, たべます→たべません, etc."
+  - "The comma after すみません represents a natural pause — you're getting attention, then stating the issue"
+  - "This is one of the most important survival phrases when learning Japanese"

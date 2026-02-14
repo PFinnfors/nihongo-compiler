@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pyyaml
+httpx
+pydantic
+python-dotenv
+ginza>=5.0
+ja-ginza>=5.0
+pykakasi>=2.0

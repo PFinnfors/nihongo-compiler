@@ -1,0 +1,33 @@
+id: "006-one-coffee-please"
+title: "One Coffee, Please"
+level: 6
+objective: "Order one coffee politely"
+new_concepts:
+  - name: "を (wo/o)"
+    role: "Object marker — marks the direct object of an action (the thing being acted upon)"
+  - name: "ください (kudasai)"
+    role: "Polite request — 'please give me' or 'please do'"
+  - name: "ひとつ (hitotsu)"
+    role: "Counter — 'one' (general-purpose counter for things)"
+vocabulary:
+  - japanese: "ひとつ"
+    romaji: "hitotsu"
+    meaning: "one (general counter for things)"
+  - japanese: "ください"
+    romaji: "kudasai"
+    meaning: "please (give me)"
+reference:
+  japanese: "コーヒーを ひとつ ください。"
+  romaji: "koohii wo hitotsu kudasai."
+  english: "One coffee, please."
+required_constructs:
+  - "を (object marker)"
+  - "ひとつ (counter)"
+  - "ください (polite request)"
+hints:
+  - "を marks what you want to receive — it tags the object of the request"
+  - "を is written with the hiragana 'wo' but pronounced 'o' in modern Japanese"
+  - "ひとつ is the native Japanese counter for one thing — Japanese has many counters, but ひとつ works for general items"
+  - "ください comes at the end and means 'please give me'"
+  - "Pattern: [Item] を [Amount] ください — '[Item], [amount], please'"
+  - "This is the essential pattern for ordering at restaurants and cafes in Japan"

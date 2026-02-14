@@ -1,0 +1,396 @@
+:root {
+  --bg: #1a1b26;
+  --bg-surface: #24283b;
+  --bg-elevated: #2f3347;
+  --text: #c0caf5;
+  --text-muted: #565f89;
+  --accent: #7aa2f7;
+  --green: #9ece6a;
+  --red: #f7768e;
+  --orange: #e0af68;
+  --border: #3b4261;
+
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* Layout */
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  min-height: 100vh;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+header .accent {
+  color: var(--accent);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Editor */
+.editor textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.editor textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.editor textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.editor-footer .hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+button {
+  padding: 0.5rem 1.2rem;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Output */
+.output {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.output-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.output-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.output-status.pass {
+  color: var(--green);
+}
+
+.output-status.fail,
+.output-status.error {
+  color: var(--red);
+}
+
+.status-icon {
+  font-size: 1.4rem;
+}
+
+.output-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.compiler-error {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-elevated);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.error-badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--red);
+  color: var(--bg);
+}
+
+.error-badge.grammar {
+  background: var(--red);
+}
+
+.error-badge.meaning {
+  background: var(--orange);
+}
+
+.error-badge.construct {
+  background: var(--accent);
+}
+
+.error-content {
+  flex: 1;
+}
+
+.error-suggestion {
+  margin-top: 0.3rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.output-notes {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding: 0.3rem 0;
+}
+
+/* Program Panel */
+.program-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.program-selector label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.program-selector select {
+  width: 100%;
+  padding: 0.5rem;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.program-selector select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.program-details {
+  margin-top: 1rem;
+}
+
+.program-details h3 {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+  margin-top: 1rem;
+}
+
+.program-details h3:first-child,
+.program-objective h3 {
+  margin-top: 0;
+}
+
+.program-objective p {
+  font-size: 0.95rem;
+}
+
+.concept {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.concept strong {
+  color: var(--accent);
+  margin-right: 0.4rem;
+}
+
+.concept span {
+  color: var(--text-muted);
+}
+
+.program-vocab table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.program-vocab th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 400;
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.program-vocab td {
+  padding: 0.3rem 0.4rem;
+}
+
+.program-vocab .japanese {
+  font-size: 1rem;
+}
+
+.construct-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.construct-tag {
+  padding: 0.2rem 0.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.reference-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toggle-btn {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.toggle-btn:hover {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.reference-content {
+  background: var(--bg-elevated);
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.ref-japanese {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.ref-romaji {
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.ref-english {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.program-hints ul {
+  list-style: none;
+  padding: 0;
+}
+
+.program-hints li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 0.2rem 0;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.program-hints li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.free-mode-info {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}

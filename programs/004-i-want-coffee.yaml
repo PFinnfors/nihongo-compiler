@@ -1,0 +1,30 @@
+id: "004-i-want-coffee"
+title: "I Want Coffee"
+level: 4
+objective: "Express that you want coffee"
+new_concepts:
+  - name: "が (ga)"
+    role: "Subject marker — marks the subject of a sentence; used with adjectives of desire like ほしい to mark the thing desired"
+  - name: "ほしい (hoshii)"
+    role: "Adjective — 'wanted / desirable'; expresses that you want something"
+vocabulary:
+  - japanese: "コーヒー"
+    romaji: "koohii"
+    meaning: "coffee"
+  - japanese: "ほしい"
+    romaji: "hoshii"
+    meaning: "wanted / desirable"
+reference:
+  japanese: "コーヒーが ほしいです。"
+  romaji: "koohii ga hoshii desu."
+  english: "I want coffee."
+required_constructs:
+  - "が (subject marker)"
+  - "ほしい (desire adjective)"
+  - "です (copula)"
+hints:
+  - "ほしい is an adjective meaning 'desired' — the sentence literally says 'Coffee is desired'"
+  - "が vs は: ほしい takes が to mark the thing you want, not は — this is a key grammatical rule"
+  - "You do not need to say 私は (I) — in Japanese, the speaker is implied when using ほしい"
+  - "Adding です after ほしい makes it polite: ほしいです"
+  - "Pattern: [Desired thing] が ほしいです — '[Thing] is wanted'"

@@ -1,0 +1,27 @@
+id: "002-this-is-my-book"
+title: "This Is My Book"
+level: 2
+objective: "Express that this is your book"
+new_concepts:
+  - name: "の (no)"
+    role: "Possession particle — connects a possessor to what they possess, like 's in English"
+vocabulary:
+  - japanese: "私"
+    romaji: "watashi"
+    meaning: "I / me"
+  - japanese: "本"
+    romaji: "hon"
+    meaning: "book"
+reference:
+  japanese: "これは 私の 本です。"
+  romaji: "kore wa watashi no hon desu."
+  english: "This is my book."
+required_constructs:
+  - "は (topic marker)"
+  - "の (possession particle)"
+  - "です (copula)"
+hints:
+  - "Use の between a person and a thing to show ownership: 私の本 = my book"
+  - "The structure is: [Topic] は [Owner] の [Thing] です"
+  - "Think of の as working like 's in English — 私の = watashi's = my"
+  - "You already know これは...です from level 1 — now you're filling in the middle with a possessive phrase"
