@@ -13,6 +13,9 @@ explain_free_prompt: |
   <language>
   Write ALL feedback in English.
   Use Japanese ONLY when quoting examples or corrections.
+  When pointing out a specific word or particle, add its romaji in parentheses
+  — e.g. "は(wa)", "が(ga)", "食べます(tabemasu)".
+  Do NOT romanize full sentences — only the individual building block being corrected.
   </language>
 
   <student_input>
@@ -69,6 +72,9 @@ explain_program_prompt: |
   <language>
   Write ALL feedback in English.
   Use Japanese ONLY when quoting examples or corrections.
+  When pointing out a specific word or particle, add its romaji in parentheses
+  — e.g. "は(wa)", "が(ga)", "食べます(tabemasu)".
+  Do NOT romanize full sentences — only the individual building block being corrected.
   </language>
 
   <student_input>
