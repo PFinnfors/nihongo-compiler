@@ -1,21 +1,9 @@
 from pydantic import BaseModel
 
 
-class CompilerError(BaseModel):
-    type: str  # "grammar", "meaning", or "construct"
-    message: str
-    suggestion: str | None = None
-
-
 class ValidateRequest(BaseModel):
     input: str
     program_id: str | None = None
-
-
-class ValidateResponse(BaseModel):
-    passed: bool
-    errors: list[CompilerError]
-    notes: list[str]
 
 
 class VocabularyItem(BaseModel):
@@ -75,3 +63,11 @@ class StructuralResult(BaseModel):
     errors: list[StructuralError]
     morphemes: list[Morpheme]
     romaji_reading: str
+
+
+# --- Stage 2: LLM Explanation ---
+
+
+class ExplanationResult(BaseModel):
+    passed: bool  # LLM's verdict: particles, meaning, constructs
+    feedback: str  # Single sentence — the most important issue or a positive note

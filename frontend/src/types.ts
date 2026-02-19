@@ -1,18 +1,6 @@
-export interface CompilerError {
-  type: "grammar" | "meaning" | "construct";
-  message: string;
-  suggestion?: string;
-}
-
 export interface ValidateRequest {
   input: string;
   program_id?: string;
-}
-
-export interface ValidateResponse {
-  passed: boolean;
-  errors: CompilerError[];
-  notes: string[];
 }
 
 export interface VocabularyItem {
@@ -48,4 +36,27 @@ export interface ProgramDetail {
   reference: Reference;
   required_constructs: string[];
   hints: string[];
+}
+
+// --- Stage 1: Structural Analysis ---
+
+export interface StructuralError {
+  type: string;
+  rule: string;
+  message: string;
+  suggestion?: string;
+}
+
+export interface StructuralResult {
+  passed: boolean;
+  errors: StructuralError[];
+  morphemes: Array<{ surface: string; lemma: string; pos: string; reading?: string }>;
+  romaji_reading: string;
+}
+
+// --- Stage 2: LLM Validation ---
+
+export interface ExplanationResult {
+  passed: boolean;
+  feedback: string;
 }

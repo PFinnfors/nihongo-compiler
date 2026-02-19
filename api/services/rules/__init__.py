@@ -8,6 +8,9 @@ if TYPE_CHECKING:
     import spacy.tokens
 
 from api.services.rules.animate_existence import check_animate_existence
+from api.services.rules.double_particle import check_double_particle
+from api.services.rules.formality_mixing import check_formality_mixing
+from api.services.rules.sentence_completeness import check_sentence_completeness
 from api.services.rules.unknown_word import check_unknown_word
 from api.services.rules.verb_conjugation import check_verb_conjugation
 
@@ -20,6 +23,9 @@ ALL_RULES: list[Rule] = [
     check_unknown_word,
     check_animate_existence,
     check_verb_conjugation,
+    check_double_particle,
+    check_sentence_completeness,
+    check_formality_mixing,
 ]
 
 

@@ -61,14 +61,14 @@ ollama serve
 cd ~/Documents/Projects/nihongo-compiler
 .venv/bin/python -m api.app
 
-# Terminal 3: Frontend dev server (port 5173, proxies /api to backend)
+# Terminal 3: Frontend dev server (port 5174, proxies /api to backend)
 cd ~/Documents/Projects/nihongo-compiler/frontend
 npm run dev
 ```
 
 ### Service URLs
 
-- Frontend: `http://localhost:5173`
+- Frontend: `http://localhost:5174`
 - Backend API: `http://localhost:8000`
 - API docs: `http://localhost:8000/docs`
 - Ollama: `http://localhost:11434`

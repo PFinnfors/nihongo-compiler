@@ -1,17 +1,20 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Editor from "./components/Editor";
 import Output from "./components/Output";
 import ProgramPanel from "./components/ProgramPanel";
-import { fetchProgram, fetchPrograms, validate } from "./api";
-import type { ProgramDetail, ProgramSummary, ValidateResponse } from "./types";
+import { fetchProgram, fetchPrograms, validateStream } from "./api";
+import type { ExplanationResult, ProgramDetail, ProgramSummary, StructuralResult } from "./types";
 
 export default function App() {
   const [programs, setPrograms] = useState<ProgramSummary[]>([]);
   const [selectedProgram, setSelectedProgram] = useState<ProgramDetail | null>(null);
   const [input, setInput] = useState("");
-  const [result, setResult] = useState<ValidateResponse | null>(null);
+  const [structural, setStructural] = useState<StructuralResult | null>(null);
+  const [explanation, setExplanation] = useState<ExplanationResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [explaining, setExplaining] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     fetchPrograms()
@@ -20,7 +23,8 @@ export default function App() {
   }, []);
 
   const handleSelectProgram = useCallback(async (id: string | null) => {
-    setResult(null);
+    setStructural(null);
+    setExplanation(null);
     setError(null);
     if (!id) {
       setSelectedProgram(null);
@@ -34,22 +38,35 @@ export default function App() {
     }
   }, []);
 
-  const handleExecute = useCallback(async () => {
+  const handleExecute = useCallback(() => {
     if (!input.trim()) return;
+
+    // Cancel any in-flight request
+    abortRef.current?.abort();
+
     setLoading(true);
-    setResult(null);
+    setExplaining(false);
+    setStructural(null);
+    setExplanation(null);
     setError(null);
-    try {
-      const res = await validate({
-        input: input.trim(),
-        program_id: selectedProgram?.id,
-      });
-      setResult(res);
-    } catch {
-      setError("Compilation failed. Is the backend running and Ollama serving?");
-    } finally {
-      setLoading(false);
-    }
+
+    abortRef.current = validateStream(
+      { input: input.trim(), program_id: selectedProgram?.id },
+      (result) => {
+        setStructural(result);
+        setLoading(false);
+        setExplaining(true);
+      },
+      (result) => {
+        setExplanation(result);
+        setExplaining(false);
+      },
+      (errMsg) => {
+        setError(errMsg);
+        setLoading(false);
+        setExplaining(false);
+      },
+    );
   }, [input, selectedProgram]);
 
   return (
@@ -70,7 +87,12 @@ export default function App() {
             onExecute={handleExecute}
             loading={loading}
           />
-          <Output result={result} error={error} />
+          <Output
+            structural={structural}
+            explanation={explanation}
+            explaining={explaining}
+            error={error}
+          />
         </div>
       </main>
     </div>

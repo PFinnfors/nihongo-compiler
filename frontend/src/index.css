@@ -214,6 +214,24 @@ button:disabled {
   padding: 0.3rem 0;
 }
 
+.note.explaining {
+  animation: pulse 1.5s ease-in-out infinite;
+  color: var(--accent);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.output-suggestion {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
 /* Program Panel */
 .program-panel {
   background: var(--bg-surface);

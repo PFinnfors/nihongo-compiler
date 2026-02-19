@@ -1,17 +1,13 @@
-import type { ValidateResponse } from "../types";
+import type { ExplanationResult, StructuralResult } from "../types";
 
 interface OutputProps {
-  result: ValidateResponse | null;
+  structural: StructuralResult | null;
+  explanation: ExplanationResult | null;
+  explaining: boolean;
   error: string | null;
 }
 
-const TYPE_LABELS: Record<string, string> = {
-  grammar: "Grammar",
-  meaning: "Meaning",
-  construct: "Construct",
-};
-
-export default function Output({ result, error }: OutputProps) {
+export default function Output({ structural, explanation, explaining, error }: OutputProps) {
   if (error) {
     return (
       <div className="output">
@@ -29,7 +25,7 @@ export default function Output({ result, error }: OutputProps) {
     );
   }
 
-  if (!result) {
+  if (!structural) {
     return (
       <div className="output">
         <div className="output-empty">Output will appear here after execution.</div>
@@ -37,20 +33,21 @@ export default function Output({ result, error }: OutputProps) {
     );
   }
 
+  // Final pass/fail: both stages must pass
+  const passed = explanation ? (structural.passed && explanation.passed) : structural.passed;
+
   return (
     <div className="output">
-      <div className={`output-status ${result.passed ? "pass" : "fail"}`}>
-        <span className="status-icon">{result.passed ? "\u2713" : "\u2717"}</span>
-        <span>{result.passed ? "Passed" : "Failed"}</span>
+      <div className={`output-status ${passed ? "pass" : "fail"}`}>
+        <span className="status-icon">{passed ? "\u2713" : "\u2717"}</span>
+        <span>{passed ? "Passed" : "Failed"}</span>
       </div>
 
-      {result.errors.length > 0 && (
+      {structural.errors.length > 0 && (
         <div className="output-errors">
-          {result.errors.map((err, i) => (
+          {structural.errors.map((err, i) => (
             <div key={i} className="compiler-error">
-              <span className={`error-badge ${err.type}`}>
-                {TYPE_LABELS[err.type] || err.type}
-              </span>
+              <span className="error-badge grammar">Grammar</span>
               <div className="error-content">
                 <div>{err.message}</div>
                 {err.suggestion && (
@@ -62,11 +59,26 @@ export default function Output({ result, error }: OutputProps) {
         </div>
       )}
 
-      {result.notes.length > 0 && (
+      {explanation && !explanation.passed && explanation.feedback && (
+        <div className="output-errors">
+          <div className="compiler-error">
+            <span className="error-badge meaning">Meaning</span>
+            <div className="error-content">
+              <div>{explanation.feedback}</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {explaining && (
         <div className="output-notes">
-          {result.notes.map((note, i) => (
-            <div key={i} className="note">{note}</div>
-          ))}
+          <div className="note explaining">Analyzing...</div>
+        </div>
+      )}
+
+      {explanation && explanation.passed && explanation.feedback && (
+        <div className="output-notes">
+          <div className="note">{explanation.feedback}</div>
         </div>
       )}
     </div>
